@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SGPA & CGPA Calculator</title>
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644")
+          no-repeat center center/cover;
+        color: white;
+      }
+
+      .box {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        margin: 30px auto;
+        width: 320px;
+        border-radius: 10px;
+      }
+
+      input {
+        padding: 8px;
+        margin: 5px;
+        width: 80px;
+        border-radius: 5px;
+        border: none;
+      }
+
+      button {
+        padding: 10px;
+        background: orange;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      h2 {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🎓 SGPA & CGPA Calculator</h1>
+
+    <!-- SGPA CALCULATOR -->
+    <div class="box">
+      <h2>SGPA Calculator</h2>
+
+      <div id="subjects">
+        <div>
+          <input type="number" placeholder="Marks" class="marks" />
+          <input type="number" placeholder="Credit" class="credit" />
+        </div>
+      </div>
+
+      <button onclick="addSubject()">Add Subject</button><br /><br />
+      <button onclick="calcSGPA()">Calculate SGPA</button>
+
+      <h3 id="sgpaResult"></h3>
+    </div>
+
+    <!-- CGPA CALCULATOR -->
+    <div class="box">
+      <h2>CGPA Calculator</h2>
+
+      <div id="semesters">
+        <div>
+          <input type="number" placeholder="Semester SGPA" class="sgpa" />
+        </div>
+      </div>
+
+      <button onclick="addSem()">Add Semester</button><br /><br />
+      <button onclick="calcCGPA()">Calculate CGPA</button>
+
+      <h3 id="cgpaResult"></h3>
+    </div>
+
+    <script>
+      function gradePoint(marks) {
+        if (marks >= 90) return 10;
+        else if (marks >= 80) return 9;
+        else if (marks >= 70) return 8;
+        else if (marks >= 60) return 7;
+        else if (marks >= 50) return 6;
+        else if (marks >= 40) return 5;
+        else return 0;
+      }
+
+      function addSubject() {
+        let div = document.createElement("div");
+        div.innerHTML = `
+    <input type="number" placeholder="Marks" class="marks">
+    <input type="number" placeholder="Credit" class="credit">
+  `;
+        document.getElementById("subjects").appendChild(div);
+      }
+
+      function calcSGPA() {
+        let marks = document.getElementsByClassName("marks");
+        let credits = document.getElementsByClassName("credit");
+
+        let total = 0;
+        let totalCredits = 0;
+
+        for (let i = 0; i < marks.length; i++) {
+          let m = parseFloat(marks[i].value);
+          let c = parseFloat(credits[i].value);
+
+          if (!isNaN(m) && !isNaN(c)) {
+            let gp = gradePoint(m);
+            total += gp * c;
+            totalCredits += c;
+          }
+        }
+
+        let sgpa = total / totalCredits;
+        document.getElementById("sgpaResult").innerText =
+          "SGPA: " + sgpa.toFixed(2);
+      }
+
+      function addSem() {
+        let div = document.createElement("div");
+        div.innerHTML = `<input type="number" placeholder="Semester SGPA" class="sgpa">`;
+        document.getElementById("semesters").appendChild(div);
+      }
+
+      function calcCGPA() {
+        let sgpa = document.getElementsByClassName("sgpa");
+
+        let total = 0;
+        let count = 0;
+
+        for (let i = 0; i < sgpa.length; i++) {
+          let s = parseFloat(sgpa[i].value);
+          if (!isNaN(s)) {
+            total += s;
+            count++;
+          }
+        }
+
+        let cgpa = total / count;
+        document.getElementById("cgpaResult").innerText =
+          "CGPA: " + cgpa.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
